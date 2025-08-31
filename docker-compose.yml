@@ -1,0 +1,61 @@
+# Docker Compose for GraphRAG Application
+version: '3.8'
+
+services:
+  # Apache TinkerPop Gremlin Server
+  gremlin-server:
+    image: tinkerpop/gremlin-server:3.7.0
+    container_name: gremlin-server
+    ports:
+      - "8182:8182"
+    volumes:
+      - ./data/gremlin:/opt/gremlin-server/data
+      - ./config/gremlin-server.yaml:/opt/gremlin-server/conf/gremlin-server.yaml
+    environment:
+      - JAVA_OPTIONS=-Xms512m -Xmx2g
+    networks:
+      - graphrag-network
+
+  # GraphRAG Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: graphrag-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - GREMLIN_ENDPOINT=ws://gremlin-server:8182/gremlin
+      - CHROMA_DB_PATH=/app/chroma_db
+    volumes:
+      - ./data/chroma_db:/app/chroma_db
+    depends_on:
+      - gremlin-server
+    networks:
+      - graphrag-network
+    restart: unless-stopped
+
+  # Streamlit Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: graphrag-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://backend:8000
+    depends_on:
+      - backend
+    networks:
+      - graphrag-network
+    restart: unless-stopped
+
+networks:
+  graphrag-network:
+    driver: bridge
+
+volumes:
+  gremlin-data:
+  chroma-data:

@@ -1,0 +1,8 @@
+# Frontend Requirements
+streamlit
+streamlit-agraph
+pyvis
+networkx
+plotly
+requests
+pandas

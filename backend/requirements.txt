@@ -1,0 +1,12 @@
+# Backend Requirements
+# Note: Using google-genai (new package) instead of deprecated google-generativeai
+fastapi
+uvicorn
+pydantic
+gremlinpython
+google-genai
+chromadb
+pandas
+numpy
+python-dotenv
+httpx
