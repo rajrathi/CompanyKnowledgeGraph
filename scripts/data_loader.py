@@ -91,17 +91,39 @@ class DataLoader:
         """Process a single company row"""
         company_data = row.to_dict()
         
-        # Clean data
+        # Clean data with proper type handling for JanusGraph
         for key, value in company_data.items():
-            if pd.isna(value) or value == 'N/A':
-                company_data[key] = ''
+            if pd.isna(value) or value == 'N/A' or value == '':
+                if key == 'founded_year':
+                    company_data[key] = 0  # Set to 0 for numeric fields
+                else:
+                    company_data[key] = ''  # Set to empty string for text fields
+            elif key == 'founded_year':
+                # Ensure founded_year is a valid integer
+                try:
+                    # Convert to string first to handle any decimal values, then to int
+                    year_str = str(value).strip()
+                    if year_str and year_str != '0':
+                        company_data[key] = int(float(year_str))
+                    else:
+                        company_data[key] = 0
+                except (ValueError, TypeError):
+                    company_data[key] = 0
+            else:
+                # Ensure string fields are properly converted to strings
+                company_data[key] = str(value).strip() if value else ''
+        
+        # Validate required field
+        if not company_data.get('company'):
+            logger.error(f"Skipping row with missing company name: {company_data}")
+            return
         
         # Create company node
         company_id = self.graph_client.create_company_node(company_data)
         self.created_entities['companies'][company_data['company']] = company_id
         
         # Add company embedding
-        self.embedding_client.add_company_embedding(str(company_id), company_data)
+        # self.embedding_client.add_company_embedding(str(company_id), company_data)
         
         # Process founder
         if company_data.get('founder'):

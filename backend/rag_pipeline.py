@@ -5,8 +5,8 @@ Orchestrates the complete GraphRAG workflow: semantic retrieval → graph expans
 
 import logging
 from typing import Dict, List, Any, Optional
-from .graph_client import GremlinGraphClient
-from .embedding_client import GeminiEmbeddingClient, GeminiLLMClient
+from graph_client import GremlinGraphClient
+from embedding_client import GeminiEmbeddingClient, GeminiLLMClient
 
 logger = logging.getLogger(__name__)
 
@@ -67,11 +67,31 @@ class GraphRAGPipeline:
                 intent_analysis=intent_analysis
             )
             
-            # Step 5: Generate LLM response
-            llm_response = self.llm_client.generate_response(
-                query=query,
-                context=context_package
-            )
+            # Step 5: Generate LLM response (using template for now to avoid hanging)
+            # TODO: Fix LLM hanging issue and re-enable actual generation
+            
+            # Create a template-based response using the graph context
+            if graph_context['companies']:
+                companies_list = []
+                for company in graph_context['companies']:
+                    company_info = f"**{company.get('name', 'Unknown')}**"
+                    if company.get('founded_year'):
+                        company_info += f" (Founded: {company['founded_year']})"
+                    if company.get('headquarters'):
+                        company_info += f", Headquarters: {company['headquarters']}"
+                    if company.get('description'):
+                        company_info += f"\\n  - {company['description']}"
+                    companies_list.append(company_info)
+                
+                investor_name = intent_analysis.get('entities', ['the investor'])[0] if intent_analysis.get('entities') else 'the investor'
+                
+                llm_response = f"""Based on the knowledge graph data, {investor_name} has invested in the following companies:
+
+{chr(10).join(f"{i+1}. {company}" for i, company in enumerate(companies_list))}
+
+Total companies found: {len(companies_list)}"""
+            else:
+                llm_response = f"I couldn't find any investment information for the specified query. The graph may not contain this data or the entity names might not match exactly."
             
             # Step 6: Compile final response
             final_response = {
@@ -117,7 +137,12 @@ class GraphRAGPipeline:
             # Process companies from semantic results
             if 'companies' in semantic_results:
                 for company_result in semantic_results['companies'][:5]:  # Limit to top 5
-                    company_name = company_result['metadata']['name']
+                    company_name = company_result['metadata'].get('name', '').strip()
+                    
+                    # Skip companies with empty names
+                    if not company_name:
+                        logger.warning(f"Skipping company with empty name: {company_result['metadata']}")
+                        continue
                     
                     # Get full network for this company
                     company_network = self.graph_client.find_company_network(company_name)
@@ -134,9 +159,13 @@ class GraphRAGPipeline:
             # Handle specific query patterns
             intent = intent_analysis.get('intent', '')
             filters = intent_analysis.get('filters', {})
+            entities = intent_analysis.get('entities', [])
             
-            if 'investor' in intent.lower() or 'investment' in intent.lower():
-                self._expand_investor_context(graph_context, semantic_results, filters)
+            # Handle investor-related queries (including finding companies by investor)
+            if ('investor' in intent.lower() or 'investment' in intent.lower() or 
+                'find_companies' in intent.lower() or 'find_investors' in intent.lower() or
+                any('invest' in str(entity).lower() for entity in entities)):
+                self._expand_investor_context(graph_context, semantic_results, filters, entities, intent)
             
             if 'industry' in intent.lower():
                 self._expand_industry_context(graph_context, semantic_results, filters)
@@ -152,17 +181,35 @@ class GraphRAGPipeline:
         
         return graph_context
     
-    def _expand_investor_context(self, graph_context: Dict, semantic_results: Dict, filters: Dict):
+    def _expand_investor_context(self, graph_context: Dict, semantic_results: Dict, filters: Dict, entities: List, intent: str):
         """Expand context for investor-related queries"""
         try:
-            # If investors were found in semantic search
+            # Check if we're looking for companies invested by a specific investor
+            # e.g., "What companies did Microsoft invest in?"
+            if 'find_investors' in intent or 'invested' in intent.lower():
+                for entity in entities:
+                    # Try to find companies this entity (as investor) invested in
+                    companies = self.graph_client.find_companies_by_investor(entity)
+                    if companies:
+                        logger.info(f"Found {len(companies)} companies invested by {entity}")
+                        graph_context['companies'].extend(companies)
+                        
+                        # Also add the investor info
+                        investor_nodes = self.graph_client.g.V().hasLabel('Investor').has('name', entity).valueMap(True).toList()
+                        if investor_nodes:
+                            formatted_investor = self.graph_client._format_vertex_result(investor_nodes[0])
+                            graph_context['investors'].append(formatted_investor)
+            
+            # If investors were found in semantic search, find their investments
             if 'investors' in semantic_results:
                 for investor_result in semantic_results['investors'][:3]:
                     investor_name = investor_result['metadata']['name']
                     
                     # Find all companies this investor invested in
                     companies = self.graph_client.find_companies_by_investor(investor_name)
-                    graph_context['companies'].extend(companies)
+                    if companies:
+                        logger.info(f"Found {len(companies)} companies invested by {investor_name}")
+                        graph_context['companies'].extend(companies)
             
             # If looking for investors in a specific industry
             if filters.get('industry'):

@@ -13,6 +13,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
+from config import GraphRAGConfig
 from graph_client import GremlinGraphClient
 from embedding_client import GeminiEmbeddingClient, GeminiLLMClient
 from rag_pipeline import GraphRAGPipeline
@@ -39,18 +40,13 @@ async def lifespan(app: FastAPI):
         # Initialize clients
         logger.info("Initializing GraphRAG clients...")
         
-        # Check for required environment variables
-        google_api_key = os.getenv("GOOGLE_API_KEY")
-        if not google_api_key:
-            raise ValueError("GOOGLE_API_KEY environment variable is required")
-        
-        gremlin_endpoint = os.getenv("GREMLIN_ENDPOINT", "ws://localhost:8182/gremlin")
-        chroma_path = os.getenv("CHROMA_DB_PATH", "./chroma_db")
+        # Load configuration
+        config = GraphRAGConfig.from_env()
         
         # Initialize clients
-        graph_client = GremlinGraphClient(endpoint=gremlin_endpoint)
-        embedding_client = GeminiEmbeddingClient(api_key=google_api_key, chroma_path=chroma_path)
-        llm_client = GeminiLLMClient(api_key=google_api_key)
+        graph_client = GremlinGraphClient(endpoint=config.gremlin_endpoint)
+        embedding_client = GeminiEmbeddingClient(api_key=config.google_api_key, chroma_path=config.chroma_db_path)
+        llm_client = GeminiLLMClient(api_key=config.google_api_key)
         
         # Initialize pipeline
         rag_pipeline = GraphRAGPipeline(
@@ -58,7 +54,7 @@ async def lifespan(app: FastAPI):
             embedding_client=embedding_client,
             llm_client=llm_client
         )
-        
+        logger.info(rag_pipeline.get_statistics())
         logger.info("GraphRAG backend initialized successfully")
         
         yield
@@ -81,13 +77,13 @@ app = FastAPI(
 )
 
 # Add CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Configure appropriately for production
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# app.add_middleware(
+#     CORSMiddleware,
+#     allow_origins=["*"],  # Configure appropriately for production
+#     allow_credentials=True,
+#     allow_methods=["*"],
+#     allow_headers=["*"],
+# )
 
 # Pydantic models
 class QueryRequest(BaseModel):

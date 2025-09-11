@@ -13,11 +13,11 @@ class GraphRAGConfig:
     # API Configuration
     google_api_key: str
     gremlin_endpoint: str = "ws://localhost:8182/gremlin"
-    chroma_db_path: str = "./chroma_db"
+    chroma_db_path: str = "../chroma_db"
     
     # Model Configuration
     embedding_model: str = "models/embedding-001"
-    llm_model: str = "gemini-1.5-flash"
+    llm_model: str = "gemini-2.5-flash"
     
     # Search Configuration
     default_top_k: int = 10
@@ -40,7 +40,7 @@ class GraphRAGConfig:
         return cls(
             google_api_key=os.getenv("GOOGLE_API_KEY", ""),
             gremlin_endpoint=os.getenv("GREMLIN_ENDPOINT", "ws://localhost:8182/gremlin"),
-            chroma_db_path=os.getenv("CHROMA_DB_PATH", "./chroma_db"),
+            chroma_db_path=os.getenv("CHROMA_DB_PATH", "../chroma_db"),
             embedding_model=os.getenv("EMBEDDING_MODEL", "models/embedding-001"),
             llm_model=os.getenv("LLM_MODEL", "gemini-1.5-flash"),
             default_top_k=int(os.getenv("DEFAULT_TOP_K", "10")),

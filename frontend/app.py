@@ -46,6 +46,7 @@ st.markdown("""
         padding: 1rem;
         border-radius: 0.5rem;
         border: 1px solid #dee2e6;
+        color: #000000;
     }
     .entity-tag {
         display: inline-block;

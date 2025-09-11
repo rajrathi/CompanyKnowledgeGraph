@@ -22,7 +22,7 @@ class GeminiEmbeddingClient:
     Client for generating embeddings using Google Gemini and storing in ChromaDB
     """
     
-    def __init__(self, api_key: str = None, chroma_path: str = "./chroma_db"):
+    def __init__(self, api_key: str = None, chroma_path: str = "../chroma_db"):
         """
         Initialize Gemini embedding client
         
@@ -61,8 +61,8 @@ class GeminiEmbeddingClient:
             except Exception as e:
                 logger.error(f"Error initializing collection {name}: {e}")
                 raise
-    
-    def generate_embedding(self, text: str, model: str = "models/embedding-001") -> List[float]:
+
+    def generate_embedding(self, text: str, model: str = "gemini-embedding-001", query: Optional[bool] = False) -> List[float]:
         """
         Generate embedding for a text using Gemini
         
@@ -76,19 +76,27 @@ class GeminiEmbeddingClient:
         try:
             if not text or not text.strip():
                 # Return zero vector for empty text
-                return [0.0] * 768  # Gemini embedding dimension
+                return [0.0] * 3072  # Gemini gemini-embedding-001 dimension
             
+            if query:
+                config = types.EmbedContentConfig(task_type="RETRIEVAL_QUERY")
+            else:
+                config = types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
+
             result = self.client.models.embed_content(
                 model=model,
                 contents=text,
-                config=types.EmbedContentConfig(task_type="RETRIEVAL_DOCUMENT")
+                config=config
             )
             
-            return result['embedding']
+            # Access embedding values from the response object correctly
+            # result.embeddings is a list of ContentEmbedding objects
+            # We need to get the values from the first embedding
+            return result.embeddings[0].values
         except Exception as e:
             logger.error(f"Error generating embedding: {e}")
             # Return zero vector on error
-            return [0.0] * 768
+            return [0.0] * 3072
     
     def add_company_embedding(self, company_id: str, company_data: Dict[str, Any]):
         """
@@ -99,9 +107,15 @@ class GeminiEmbeddingClient:
             company_data: Company information dictionary
         """
         try:
+            # Get company name - try different field names
+            company_name = (company_data.get('name') or 
+                          company_data.get('company') or 
+                          company_data.get('company_name') or 
+                          'Unknown Company')
+            
             # Combine relevant text fields for embedding
             text_content = f"""
-            Company: {company_data.get('name', '')}
+            Company: {company_name}
             Industry: {company_data.get('industry', '')}
             Description: {company_data.get('description', '')}
             Headquarters: {company_data.get('headquarters', '')}
@@ -114,7 +128,7 @@ class GeminiEmbeddingClient:
                 ids=[company_id],
                 embeddings=[embedding],
                 metadatas=[{
-                    'name': company_data.get('name', ''),
+                    'name': company_name,  # Use the extracted name
                     'industry': company_data.get('industry', ''),
                     'headquarters': company_data.get('headquarters', ''),
                     'founded_year': str(company_data.get('founded_year', '')),
@@ -123,7 +137,7 @@ class GeminiEmbeddingClient:
                 documents=[text_content.strip()]
             )
             
-            logger.debug(f"Added company embedding: {company_data.get('name')}")
+            logger.debug(f"Added company embedding: {company_name}")
         except Exception as e:
             logger.error(f"Error adding company embedding: {e}")
     
@@ -206,7 +220,7 @@ class GeminiEmbeddingClient:
         if entity_types is None:
             entity_types = ['companies', 'founders', 'investors', 'industries']
         
-        query_embedding = self.generate_embedding(query)
+        query_embedding = self.generate_embedding(text=query, query=True)
         results = {}
         
         for entity_type in entity_types:
@@ -362,12 +376,12 @@ class GeminiLLMClient:
             """
             
             response = self.client.models.generate_content(
-                model='gemini-2.5-flash',
+                model='gemini-1.5-flash',
                 contents=prompt,
-                config={
-                    'max_output_tokens': max_tokens,
-                    'temperature': 0.3,  # Lower temperature for more factual responses
-                }
+                config=types.GenerateContentConfig(
+                    max_output_tokens=max_tokens,
+                    temperature=0.3,  # Lower temperature for more factual responses
+                )
             )
             
             return response.text
@@ -388,52 +402,113 @@ class GeminiLLMClient:
         """
         try:
             prompt = f"""
-            Analyze the following query and extract:
-            1. Intent (e.g., find_companies, find_investors, compare_companies, get_statistics)
-            2. Entity types mentioned (companies, founders, investors, industries)
-            3. Specific entity names mentioned
-            4. Filters (year ranges, locations, etc.)
-            5. Query type (search, comparison, statistics, relationship)
+            Analyze the following query and extract information. Be very specific about entity names.
 
-            Query: {query}
+            Query: "{query}"
 
-            Return your analysis in JSON format:
+            Extract:
+            1. Intent: What is the user trying to do?
+               - find_companies: Finding specific companies
+               - find_investors: Finding investors or investment info
+               - find_founders: Finding company founders
+               - compare_companies: Comparing companies
+               - get_statistics: Getting stats/numbers
+               - relationship: Finding relationships between entities
+
+            2. Entity Types: What types of entities are mentioned?
+               Options: companies, founders, investors, industries
+
+            3. Specific Entities: Extract EXACT names mentioned in the query
+               - Look for proper nouns (Microsoft, Google, OpenAI, etc.)
+               - Extract company names, people names, investor names
+
+            4. Query Type: search, comparison, statistics, or relationship
+
+            5. Filters: Any constraints mentioned (years, locations, industries)
+
+            Return ONLY valid JSON:
             {{
-                "intent": "intent_type",
-                "entity_types": ["list", "of", "entity", "types"],
-                "entities": ["specific", "entity", "names"],
-                "filters": {{"year_range": [start, end], "location": "city", "industry": "industry_name"}},
-                "query_type": "search|comparison|statistics|relationship"
+                "intent": "find_investors",
+                "entity_types": ["investors", "companies"],
+                "entities": ["Microsoft"],
+                "filters": {{}},
+                "query_type": "relationship"
             }}
             """
             
             response = self.client.models.generate_content(
-                model='gemini-2.5-flash',
+                model='gemini-2.0-flash-exp',
                 contents=prompt,
-                config={'temperature': 0.1}
+                config=types.GenerateContentConfig(temperature=0.1)
             )
             
             # Try to parse JSON response
             import json
-            try:
-                result = json.loads(response.text)
-                return result
-            except json.JSONDecodeError:
-                # Fallback to simple parsing
-                return {
-                    "intent": "search",
-                    "entity_types": ["companies"],
-                    "entities": [],
-                    "filters": {},
-                    "query_type": "search"
-                }
+            import re
+            
+            # Extract JSON from response
+            response_text = response.text.strip()
+            
+            # Try to find JSON block
+            json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
+            if json_match:
+                json_str = json_match.group(0)
+                try:
+                    result = json.loads(json_str)
+                    
+                    # Validate and fix the result
+                    if not result.get('entities'):
+                        # Try to extract entities from the original query
+                        entities = self._extract_entities_fallback(query)
+                        result['entities'] = entities
+                    
+                    # Fix entity types based on intent
+                    if 'invest' in query.lower() and 'investors' not in result.get('entity_types', []):
+                        result['entity_types'].append('investors')
+                    
+                    return result
+                except json.JSONDecodeError as e:
+                    logger.warning(f"JSON decode error: {e}, falling back")
+            
+            # Fallback to manual parsing
+            return self._extract_entities_fallback(query)
             
         except Exception as e:
             logger.error(f"Error extracting query intent: {e}")
-            return {
-                "intent": "search",
-                "entity_types": ["companies"],
-                "entities": [],
-                "filters": {},
-                "query_type": "search"
-            }
+            return self._extract_entities_fallback(query)
+
+    def _extract_entities_fallback(self, query: str) -> Dict[str, Any]:
+        """Fallback entity extraction using simple pattern matching"""
+        query_lower = query.lower()
+        
+        # Common entity patterns
+        entities = []
+        
+        # Look for known entities
+        known_entities = [
+            'microsoft', 'google', 'amazon', 'apple', 'meta', 'facebook',
+            'openai', 'anthropic', 'nvidia', 'tesla', 'uber', 'airbnb',
+            'andreessen horowitz', 'sequoia', 'accel', 'kleiner perkins'
+        ]
+        
+        for entity in known_entities:
+            if entity in query_lower:
+                entities.append(entity.title())
+        
+        # Determine intent and entity types
+        intent = "search"
+        entity_types = ["companies"]
+        query_type = "search"
+        
+        if any(word in query_lower for word in ['invest', 'investor', 'investment']):
+            intent = "find_investors"
+            entity_types = ["investors", "companies"]
+            query_type = "relationship"
+        
+        return {
+            "intent": intent,
+            "entity_types": entity_types,
+            "entities": entities,
+            "filters": {},
+            "query_type": query_type
+        }

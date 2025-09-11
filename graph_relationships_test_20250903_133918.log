@@ -1,0 +1,684 @@
+2025-09-03 13:39:18,563 - INFO - Anonymized telemetry enabled. See                     https://docs.trychroma.com/telemetry for more information.
+2025-09-03 13:39:18,602 - INFO - Initialized collection: companies
+2025-09-03 13:39:18,603 - INFO - Initialized collection: founders
+2025-09-03 13:39:18,603 - INFO - Initialized collection: investors
+2025-09-03 13:39:18,604 - INFO - Initialized collection: industries
+2025-09-03 13:39:18,604 - INFO - Gemini embedding client initialized
+2025-09-03 13:39:18,615 - INFO - Gemini LLM client initialized
+2025-09-03 13:39:18,615 - INFO - Creating Client with url 'ws://localhost:8182/gremlin'
+2025-09-03 13:39:18,616 - INFO - Creating DriverRemoteConnection with url 'ws://localhost:8182/gremlin'
+2025-09-03 13:39:18,616 - INFO - Creating Client with url 'ws://localhost:8182/gremlin'
+2025-09-03 13:39:18,616 - INFO - Creating GraphTraversalSource.
+2025-09-03 13:39:18,616 - INFO - Creating GraphTraversalSource.
+2025-09-03 13:39:18,616 - INFO - Connected to Gremlin server at ws://localhost:8182/gremlin
+2025-09-03 13:39:18,616 - INFO - GraphRAG pipeline initialized
+2025-09-03 13:39:18,616 - INFO - ================================================================================
+2025-09-03 13:39:18,616 - INFO - STARTING COMPREHENSIVE GRAPH RELATIONSHIP TESTING
+2025-09-03 13:39:18,616 - INFO - Log file: graph_relationships_test_20250903_133918.log
+2025-09-03 13:39:18,616 - INFO - Timestamp: 2025-09-03 13:39:18.616498
+2025-09-03 13:39:18,616 - INFO - ================================================================================
+2025-09-03 13:39:18,616 - INFO - STARTING: ChromaDB Collection Tests
+2025-09-03 13:39:19,394 - INFO - ================================================================================
+2025-09-03 13:39:19,394 - INFO - TEST SUCCESS - ChromaDB Collection Stats
+2025-09-03 13:39:19,394 - INFO - Parameters: get_collection_stats()
+2025-09-03 13:39:19,394 - INFO - Result Keys: ['companies', 'founders', 'investors', 'industries']
+2025-09-03 13:39:19,394 - INFO - companies: 251
+2025-09-03 13:39:19,394 - INFO - founders: 233
+2025-09-03 13:39:19,394 - INFO - investors: 82
+2025-09-03 13:39:19,394 - INFO - industries: 49
+2025-09-03 13:39:19,394 - INFO - ================================================================================
+2025-09-03 13:39:19,394 - INFO - STARTING: Semantic Search Pattern Tests
+2025-09-03 13:39:20,540 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:20,555 - INFO - ================================================================================
+2025-09-03 13:39:20,555 - INFO - TEST SUCCESS - Semantic Search
+2025-09-03 13:39:20,555 - INFO - Parameters: query='Find AI companies', entity_types=['companies']
+2025-09-03 13:39:20,555 - INFO - Result Keys: ['companies']
+2025-09-03 13:39:20,555 - INFO - companies: list with 5 items
+2025-09-03 13:39:20,555 - INFO - ================================================================================
+2025-09-03 13:39:21,572 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:21,616 - INFO - ================================================================================
+2025-09-03 13:39:21,617 - INFO - TEST SUCCESS - Semantic Search
+2025-09-03 13:39:21,617 - INFO - Parameters: query='Show healthcare investors', entity_types=['investors']
+2025-09-03 13:39:21,617 - INFO - Result Keys: ['investors']
+2025-09-03 13:39:21,617 - INFO - investors: list with 5 items
+2025-09-03 13:39:21,617 - INFO - ================================================================================
+2025-09-03 13:39:22,442 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:22,466 - INFO - ================================================================================
+2025-09-03 13:39:22,466 - INFO - TEST SUCCESS - Semantic Search
+2025-09-03 13:39:22,466 - INFO - Parameters: query='Technology industry leaders', entity_types=['companies', 'industries']
+2025-09-03 13:39:22,466 - INFO - Result Keys: ['companies', 'industries']
+2025-09-03 13:39:22,466 - INFO - companies: list with 5 items
+2025-09-03 13:39:22,466 - INFO - industries: list with 5 items
+2025-09-03 13:39:22,466 - INFO - ================================================================================
+2025-09-03 13:39:23,610 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:23,619 - INFO - ================================================================================
+2025-09-03 13:39:23,619 - INFO - TEST SUCCESS - Semantic Search
+2025-09-03 13:39:23,619 - INFO - Parameters: query='Venture capital firms', entity_types=['investors']
+2025-09-03 13:39:23,619 - INFO - Result Keys: ['investors']
+2025-09-03 13:39:23,619 - INFO - investors: list with 5 items
+2025-09-03 13:39:23,619 - INFO - ================================================================================
+2025-09-03 13:39:24,423 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:24,434 - INFO - ================================================================================
+2025-09-03 13:39:24,434 - INFO - TEST SUCCESS - Semantic Search
+2025-09-03 13:39:24,434 - INFO - Parameters: query='Fintech startups', entity_types=['companies', 'industries']
+2025-09-03 13:39:24,434 - INFO - Result Keys: ['companies', 'industries']
+2025-09-03 13:39:24,434 - INFO - companies: list with 5 items
+2025-09-03 13:39:24,434 - INFO - industries: list with 5 items
+2025-09-03 13:39:24,434 - INFO - ================================================================================
+2025-09-03 13:39:25,554 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:25,567 - INFO - ================================================================================
+2025-09-03 13:39:25,567 - INFO - TEST SUCCESS - Semantic Search
+2025-09-03 13:39:25,567 - INFO - Parameters: query='Founders in biotechnology', entity_types=['founders', 'industries']
+2025-09-03 13:39:25,567 - INFO - Result Keys: ['founders', 'industries']
+2025-09-03 13:39:25,567 - INFO - founders: list with 5 items
+2025-09-03 13:39:25,567 - INFO - industries: list with 5 items
+2025-09-03 13:39:25,567 - INFO - ================================================================================
+2025-09-03 13:39:25,567 - INFO - STARTING: Find Companies by Investor Tests
+2025-09-03 13:39:26,205 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:26,228 - INFO - Finding companies for investor: Bain Capital Ventures
+2025-09-03 13:39:26,247 - INFO - Found 2 companies for investor: Bain Capital Ventures
+2025-09-03 13:39:26,247 - INFO - ================================================================================
+2025-09-03 13:39:26,247 - INFO - TEST SUCCESS - Find Companies by Investor
+2025-09-03 13:39:26,247 - INFO - Parameters: investor_name='Bain Capital Ventures'
+2025-09-03 13:39:26,247 - INFO - Result Count: 2
+2025-09-03 13:39:26,247 - INFO - Sample Results (first 3):
+2025-09-03 13:39:26,247 - INFO -   1. GoCardless (ID: 5790, Type: Company)
+2025-09-03 13:39:26,247 - INFO -      headquarters: London
+2025-09-03 13:39:26,247 - INFO -      founded_year: 2011
+2025-09-03 13:39:26,247 - INFO -      description: A global fintech firm that makes it easy to collect recurring and one-off payments from customers worldwide.
+2025-09-03 13:39:26,247 - INFO -   2. BlockFi (ID: 4381, Type: Company)
+2025-09-03 13:39:26,247 - INFO -      headquarters: Jersey City
+2025-09-03 13:39:26,247 - INFO -      founded_year: 2017
+2025-09-03 13:39:26,247 - INFO -      description: A cryptocurrency wealth management company.
+2025-09-03 13:39:26,247 - INFO - ================================================================================
+2025-09-03 13:39:26,247 - INFO - Finding companies for investor: Sands Capital
+2025-09-03 13:39:26,251 - INFO - Found 1 companies for investor: Sands Capital
+2025-09-03 13:39:26,251 - INFO - ================================================================================
+2025-09-03 13:39:26,251 - INFO - TEST SUCCESS - Find Companies by Investor
+2025-09-03 13:39:26,251 - INFO - Parameters: investor_name='Sands Capital'
+2025-09-03 13:39:26,252 - INFO - Result Count: 1
+2025-09-03 13:39:26,252 - INFO - Sample Results (first 3):
+2025-09-03 13:39:26,252 - INFO -   1. Outreach (ID: 5194, Type: Company)
+2025-09-03 13:39:26,252 - INFO -      headquarters: Seattle
+2025-09-03 13:39:26,252 - INFO -      founded_year: 2014
+2025-09-03 13:39:26,252 - INFO -      description: A sales engagement platform.
+2025-09-03 13:39:26,252 - INFO - ================================================================================
+2025-09-03 13:39:26,252 - INFO - Finding companies for investor: Charles River Ventures
+2025-09-03 13:39:26,257 - INFO - Found 1 companies for investor: Charles River Ventures
+2025-09-03 13:39:26,258 - INFO - ================================================================================
+2025-09-03 13:39:26,258 - INFO - TEST SUCCESS - Find Companies by Investor
+2025-09-03 13:39:26,258 - INFO - Parameters: investor_name='Charles River Ventures'
+2025-09-03 13:39:26,258 - INFO - Result Count: 1
+2025-09-03 13:39:26,258 - INFO - Sample Results (first 3):
+2025-09-03 13:39:26,258 - INFO -   1. Zendesk (ID: 5228, Type: Company)
+2025-09-03 13:39:26,258 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:26,258 - INFO -      founded_year: 2007
+2025-09-03 13:39:26,258 - INFO -      description: A customer service software company.
+2025-09-03 13:39:26,258 - INFO - ================================================================================
+2025-09-03 13:39:26,258 - INFO - Finding companies for investor: Benchmark
+2025-09-03 13:39:26,264 - INFO - Found 6 companies for investor: Benchmark
+2025-09-03 13:39:26,264 - INFO - ================================================================================
+2025-09-03 13:39:26,264 - INFO - TEST SUCCESS - Find Companies by Investor
+2025-09-03 13:39:26,264 - INFO - Parameters: investor_name='Benchmark'
+2025-09-03 13:39:26,264 - INFO - Result Count: 6
+2025-09-03 13:39:26,264 - INFO - Sample Results (first 3):
+2025-09-03 13:39:26,264 - INFO -   1. Discord (ID: 4447, Type: Company)
+2025-09-03 13:39:26,264 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:26,264 - INFO -      founded_year: 2015
+2025-09-03 13:39:26,264 - INFO -      description: A VoIP, instant messaging and digital distribution platform designed for creating communities.
+2025-09-03 13:39:26,264 - INFO -   2. Wildlife Studios (ID: 4513, Type: Company)
+2025-09-03 13:39:26,264 - INFO -      headquarters: São Paulo
+2025-09-03 13:39:26,264 - INFO -      founded_year: 2011
+2025-09-03 13:39:26,264 - INFO -      description: One of the largest mobile game developers in the world.
+2025-09-03 13:39:26,264 - INFO -   3. Nextdoor (ID: 5810, Type: Company)
+2025-09-03 13:39:26,264 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:26,264 - INFO -      founded_year: 2008
+2025-09-03 13:39:26,264 - INFO -      description: A hyperlocal social networking service for neighborhoods.
+2025-09-03 13:39:26,264 - INFO - ================================================================================
+2025-09-03 13:39:26,264 - INFO - Finding companies for investor: General Catalyst
+2025-09-03 13:39:26,268 - INFO - Found 3 companies for investor: General Catalyst
+2025-09-03 13:39:26,269 - INFO - ================================================================================
+2025-09-03 13:39:26,269 - INFO - TEST SUCCESS - Find Companies by Investor
+2025-09-03 13:39:26,269 - INFO - Parameters: investor_name='General Catalyst'
+2025-09-03 13:39:26,269 - INFO - Result Count: 3
+2025-09-03 13:39:26,269 - INFO - Sample Results (first 3):
+2025-09-03 13:39:26,269 - INFO -   1. Grammarly (ID: 5128, Type: Company)
+2025-09-03 13:39:26,269 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:26,269 - INFO -      founded_year: 2009
+2025-09-03 13:39:26,269 - INFO -      description: A cloud-based typing assistant that reviews spelling, grammar, punctuation, clarity, engagement, and delivery mistakes.
+2025-09-03 13:39:26,269 - INFO -   2. Ro (ID: 3977, Type: Company)
+2025-09-03 13:39:26,270 - INFO -      headquarters: New York
+2025-09-03 13:39:26,270 - INFO -      founded_year: 2017
+2025-09-03 13:39:26,270 - INFO -      description: A patient-driven telehealth company that aims to be the patient's first call.
+2025-09-03 13:39:26,270 - INFO -   3. Gusto (ID: 3855, Type: Company)
+2025-09-03 13:39:26,270 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:26,270 - INFO -      founded_year: 2011
+2025-09-03 13:39:26,270 - INFO -      description: A company that provides a cloud-based payroll, benefits, and human resource management software.
+2025-09-03 13:39:26,270 - INFO - ================================================================================
+2025-09-03 13:39:26,270 - INFO - STARTING: Find Companies by Industry Tests
+2025-09-03 13:39:27,355 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:27,378 - INFO - ================================================================================
+2025-09-03 13:39:27,378 - INFO - TEST SUCCESS - Find Companies by Industry
+2025-09-03 13:39:27,378 - INFO - Parameters: industry_name='Aerospace'
+2025-09-03 13:39:27,378 - INFO - Result Count: 3
+2025-09-03 13:39:27,378 - INFO - Sample Results (first 3):
+2025-09-03 13:39:27,378 - INFO -   1. Boom Supersonic (ID: 4167, Type: Company)
+2025-09-03 13:39:27,378 - INFO -      headquarters: Centennial
+2025-09-03 13:39:27,378 - INFO -      founded_year: 2014
+2025-09-03 13:39:27,378 - INFO -      description: A company designing a Mach 1.7, 65-88 passenger supersonic transport.
+2025-09-03 13:39:27,378 - INFO -   2. SpaceX (ID: 4157, Type: Company)
+2025-09-03 13:39:27,378 - INFO -      headquarters: Hawthorne
+2025-09-03 13:39:27,378 - INFO -      founded_year: 2002
+2025-09-03 13:39:27,378 - INFO -      description: Designs, manufactures and launches advanced rockets and spacecraft.
+2025-09-03 13:39:27,378 - INFO -   3. Relativity Space (ID: 4143, Type: Company)
+2025-09-03 13:39:27,378 - INFO -      headquarters: Long Beach
+2025-09-03 13:39:27,378 - INFO -      founded_year: 2015
+2025-09-03 13:39:27,378 - INFO -      description: An American aerospace manufacturing company that develops 3D printed rockets.
+2025-09-03 13:39:27,378 - INFO - ================================================================================
+2025-09-03 13:39:27,381 - INFO - ================================================================================
+2025-09-03 13:39:27,381 - INFO - TEST SUCCESS - Find Companies by Industry
+2025-09-03 13:39:27,381 - INFO - Parameters: industry_name='Defense Tech'
+2025-09-03 13:39:27,381 - INFO - Result Count: 2
+2025-09-03 13:39:27,381 - INFO - Sample Results (first 3):
+2025-09-03 13:39:27,381 - INFO -   1. Anduril (ID: 4121, Type: Company)
+2025-09-03 13:39:27,381 - INFO -      headquarters: Costa Mesa
+2025-09-03 13:39:27,381 - INFO -      founded_year: 2017
+2025-09-03 13:39:27,382 - INFO -      description: A defense technology company that builds AI-powered hardware and software for military and border surveillance.
+2025-09-03 13:39:27,382 - INFO -   2. Shield AI (ID: 4133, Type: Company)
+2025-09-03 13:39:27,382 - INFO -      headquarters: San Diego
+2025-09-03 13:39:27,382 - INFO -      founded_year: 2015
+2025-09-03 13:39:27,382 - INFO -      description: An aerospace and defense company building AI pilots for aircraft.
+2025-09-03 13:39:27,382 - INFO - ================================================================================
+2025-09-03 13:39:27,386 - INFO - ================================================================================
+2025-09-03 13:39:27,386 - INFO - TEST SUCCESS - Find Companies by Industry
+2025-09-03 13:39:27,386 - INFO - Parameters: industry_name='Fintech'
+2025-09-03 13:39:27,386 - INFO - Result Count: 18
+2025-09-03 13:39:27,386 - INFO - Sample Results (first 3):
+2025-09-03 13:39:27,386 - INFO -   1. Ramp (ID: 3737, Type: Company)
+2025-09-03 13:39:27,386 - INFO -      headquarters: New York
+2025-09-03 13:39:27,386 - INFO -      founded_year: 2019
+2025-09-03 13:39:27,387 - INFO -      description: A finance automation platform designed to help businesses save time and money.
+2025-09-03 13:39:27,387 - INFO -   2. Plaid (ID: 3771, Type: Company)
+2025-09-03 13:39:27,387 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:27,387 - INFO -      founded_year: 2013
+2025-09-03 13:39:27,387 - INFO -      description: A financial services company that builds a data transfer network that powers fintech and digital finance products.
+2025-09-03 13:39:27,387 - INFO -   3. Checkout.com (ID: 3803, Type: Company)
+2025-09-03 13:39:27,387 - INFO -      headquarters: London
+2025-09-03 13:39:27,387 - INFO -      founded_year: 2012
+2025-09-03 13:39:27,387 - INFO -      description: A global payment solutions provider that helps businesses accept more payments around the world.
+2025-09-03 13:39:27,387 - INFO - ================================================================================
+2025-09-03 13:39:27,389 - INFO - ================================================================================
+2025-09-03 13:39:27,389 - INFO - TEST SUCCESS - Find Companies by Industry
+2025-09-03 13:39:27,389 - INFO - Parameters: industry_name='Health Tech'
+2025-09-03 13:39:27,389 - INFO - Result Count: 16
+2025-09-03 13:39:27,389 - INFO - Sample Results (first 3):
+2025-09-03 13:39:27,389 - INFO -   1. Tonal (ID: 4021, Type: Company)
+2025-09-03 13:39:27,389 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:27,389 - INFO -      founded_year: 2015
+2025-09-03 13:39:27,389 - INFO -      description: A smart home gym that uses digital weights and AI-driven personal training.
+2025-09-03 13:39:27,389 - INFO -   2. Paceline (ID: 3896, Type: Company)
+2025-09-03 13:39:27,389 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:27,389 - INFO -      founded_year: 2019
+2025-09-03 13:39:27,389 - INFO -      description: A fitness rewards platform that incentivizes consumers to live a healthy lifestyle.
+2025-09-03 13:39:27,389 - INFO -   3. Noom (ID: 3935, Type: Company)
+2025-09-03 13:39:27,389 - INFO -      headquarters: New York
+2025-09-03 13:39:27,389 - INFO -      founded_year: 2008
+2025-09-03 13:39:27,389 - INFO -      description: A subscription-based app for tracking a person's food intake and exercise habits.
+2025-09-03 13:39:27,389 - INFO - ================================================================================
+2025-09-03 13:39:27,390 - INFO - ================================================================================
+2025-09-03 13:39:27,390 - INFO - TEST SUCCESS - Find Companies by Industry
+2025-09-03 13:39:27,390 - INFO - Parameters: industry_name='Data'
+2025-09-03 13:39:27,390 - INFO - Result Count: 2
+2025-09-03 13:39:27,390 - INFO - Sample Results (first 3):
+2025-09-03 13:39:27,390 - INFO -   1. Fivetran (ID: 4607, Type: Company)
+2025-09-03 13:39:27,391 - INFO -      headquarters: Oakland
+2025-09-03 13:39:27,391 - INFO -      founded_year: 2012
+2025-09-03 13:39:27,391 - INFO -      description: Automated data integration provider.
+2025-09-03 13:39:27,391 - INFO -   2. dbt Labs (ID: 4593, Type: Company)
+2025-09-03 13:39:27,391 - INFO -      headquarters: Philadelphia
+2025-09-03 13:39:27,391 - INFO -      founded_year: 2016
+2025-09-03 13:39:27,391 - INFO -      description: Provider of an open-source data transformation tool.
+2025-09-03 13:39:27,391 - INFO - ================================================================================
+2025-09-03 13:39:27,391 - INFO - STARTING: Find Investors by Industry Tests
+2025-09-03 13:39:27,396 - INFO - ================================================================================
+2025-09-03 13:39:27,396 - INFO - TEST SUCCESS - Find Investors by Industry
+2025-09-03 13:39:27,396 - INFO - Parameters: industry_name='Technology'
+2025-09-03 13:39:27,396 - INFO - Result Count: 0
+2025-09-03 13:39:27,396 - INFO - No results found
+2025-09-03 13:39:27,396 - INFO - ================================================================================
+2025-09-03 13:39:27,398 - INFO - ================================================================================
+2025-09-03 13:39:27,398 - INFO - TEST SUCCESS - Find Investors by Industry
+2025-09-03 13:39:27,398 - INFO - Parameters: industry_name='Healthcare'
+2025-09-03 13:39:27,398 - INFO - Result Count: 0
+2025-09-03 13:39:27,398 - INFO - No results found
+2025-09-03 13:39:27,398 - INFO - ================================================================================
+2025-09-03 13:39:27,404 - INFO - ================================================================================
+2025-09-03 13:39:27,404 - INFO - TEST SUCCESS - Find Investors by Industry
+2025-09-03 13:39:27,404 - INFO - Parameters: industry_name='AI'
+2025-09-03 13:39:27,404 - INFO - Result Count: 13
+2025-09-03 13:39:27,404 - INFO - Sample Results (first 3):
+2025-09-03 13:39:27,404 - INFO -   1. Coatue (ID: 3485, Type: Investor)
+2025-09-03 13:39:27,404 - INFO -   2. SoftBank Vision Fund (ID: 3517, Type: Investor)
+2025-09-03 13:39:27,404 - INFO -   3. Google (ID: 3358, Type: Investor)
+2025-09-03 13:39:27,404 - INFO - ================================================================================
+2025-09-03 13:39:27,406 - INFO - ================================================================================
+2025-09-03 13:39:27,406 - INFO - TEST SUCCESS - Find Investors by Industry
+2025-09-03 13:39:27,406 - INFO - Parameters: industry_name='Software'
+2025-09-03 13:39:27,406 - INFO - Result Count: 0
+2025-09-03 13:39:27,406 - INFO - No results found
+2025-09-03 13:39:27,406 - INFO - ================================================================================
+2025-09-03 13:39:27,407 - INFO - ================================================================================
+2025-09-03 13:39:27,407 - INFO - TEST SUCCESS - Find Investors by Industry
+2025-09-03 13:39:27,407 - INFO - Parameters: industry_name='Finance'
+2025-09-03 13:39:27,407 - INFO - Result Count: 0
+2025-09-03 13:39:27,407 - INFO - No results found
+2025-09-03 13:39:27,407 - INFO - ================================================================================
+2025-09-03 13:39:27,407 - INFO - STARTING: Find Company Network Tests
+2025-09-03 13:39:28,064 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:28,090 - INFO - ================================================================================
+2025-09-03 13:39:28,091 - INFO - TEST SUCCESS - Find Company Network
+2025-09-03 13:39:28,091 - INFO - Parameters: company_name='Stripe'
+2025-09-03 13:39:28,091 - INFO - Company: Stripe (ID: 3761)
+2025-09-03 13:39:28,091 - INFO - Founders: 1
+2025-09-03 13:39:28,091 - INFO - Investors: 1
+2025-09-03 13:39:28,091 - INFO - Industries: 1
+2025-09-03 13:39:28,091 - INFO - Parent Companies: 0
+2025-09-03 13:39:28,091 - INFO - Founders:
+2025-09-03 13:39:28,091 - INFO -   - Patrick Collison
+2025-09-03 13:39:28,091 - INFO - Investors:
+2025-09-03 13:39:28,091 - INFO -   - Andreessen Horowitz
+2025-09-03 13:39:28,091 - INFO - Industries:
+2025-09-03 13:39:28,091 - INFO -   - Fintech
+2025-09-03 13:39:28,091 - INFO - ================================================================================
+2025-09-03 13:39:28,096 - INFO - ================================================================================
+2025-09-03 13:39:28,096 - INFO - TEST SUCCESS - Find Company Network
+2025-09-03 13:39:28,096 - INFO - Parameters: company_name='Pachama'
+2025-09-03 13:39:28,096 - INFO - Company: Pachama (ID: 5468)
+2025-09-03 13:39:28,096 - INFO - Founders: 1
+2025-09-03 13:39:28,096 - INFO - Investors: 1
+2025-09-03 13:39:28,096 - INFO - Industries: 1
+2025-09-03 13:39:28,096 - INFO - Parent Companies: 0
+2025-09-03 13:39:28,096 - INFO - Founders:
+2025-09-03 13:39:28,096 - INFO -   - Diego Saez-Gil
+2025-09-03 13:39:28,096 - INFO - Investors:
+2025-09-03 13:39:28,096 - INFO -   - Breakthrough Energy Ventures
+2025-09-03 13:39:28,096 - INFO - Industries:
+2025-09-03 13:39:28,096 - INFO -   - Climate Tech
+2025-09-03 13:39:28,096 - INFO - ================================================================================
+2025-09-03 13:39:28,100 - INFO - ================================================================================
+2025-09-03 13:39:28,100 - INFO - TEST SUCCESS - Find Company Network
+2025-09-03 13:39:28,100 - INFO - Parameters: company_name='Anduril'
+2025-09-03 13:39:28,100 - INFO - Company: Anduril (ID: 4121)
+2025-09-03 13:39:28,100 - INFO - Founders: 1
+2025-09-03 13:39:28,100 - INFO - Investors: 1
+2025-09-03 13:39:28,100 - INFO - Industries: 1
+2025-09-03 13:39:28,100 - INFO - Parent Companies: 0
+2025-09-03 13:39:28,100 - INFO - Founders:
+2025-09-03 13:39:28,101 - INFO -   - Palmer Luckey
+2025-09-03 13:39:28,101 - INFO - Investors:
+2025-09-03 13:39:28,101 - INFO -   - Founders Fund
+2025-09-03 13:39:28,101 - INFO - Industries:
+2025-09-03 13:39:28,101 - INFO -   - Defense Tech
+2025-09-03 13:39:28,101 - INFO - ================================================================================
+2025-09-03 13:39:28,106 - INFO - ================================================================================
+2025-09-03 13:39:28,106 - INFO - TEST SUCCESS - Find Company Network
+2025-09-03 13:39:28,106 - INFO - Parameters: company_name='Goodr'
+2025-09-03 13:39:28,106 - INFO - Company: Goodr (ID: 4227)
+2025-09-03 13:39:28,106 - INFO - Founders: 1
+2025-09-03 13:39:28,106 - INFO - Investors: 1
+2025-09-03 13:39:28,106 - INFO - Industries: 1
+2025-09-03 13:39:28,106 - INFO - Parent Companies: 0
+2025-09-03 13:39:28,106 - INFO - Founders:
+2025-09-03 13:39:28,106 - INFO -   - Jasmine Crowe
+2025-09-03 13:39:28,106 - INFO - Investors:
+2025-09-03 13:39:28,106 - INFO -   - Techstars
+2025-09-03 13:39:28,106 - INFO - Industries:
+2025-09-03 13:39:28,106 - INFO -   - Food Tech
+2025-09-03 13:39:28,106 - INFO - ================================================================================
+2025-09-03 13:39:28,112 - INFO - ================================================================================
+2025-09-03 13:39:28,112 - INFO - TEST SUCCESS - Find Company Network
+2025-09-03 13:39:28,112 - INFO - Parameters: company_name='Waymo'
+2025-09-03 13:39:28,112 - INFO - Company: Waymo (ID: 4265)
+2025-09-03 13:39:28,112 - INFO - Founders: 1
+2025-09-03 13:39:28,112 - INFO - Investors: 1
+2025-09-03 13:39:28,112 - INFO - Industries: 1
+2025-09-03 13:39:28,112 - INFO - Parent Companies: 1
+2025-09-03 13:39:28,112 - INFO - Founders:
+2025-09-03 13:39:28,112 - INFO -   - John Krafcik
+2025-09-03 13:39:28,112 - INFO - Investors:
+2025-09-03 13:39:28,112 - INFO -   - Google
+2025-09-03 13:39:28,112 - INFO - Industries:
+2025-09-03 13:39:28,112 - INFO -   - Automotive
+2025-09-03 13:39:28,112 - INFO - Parent_Companies:
+2025-09-03 13:39:28,112 - INFO -   - Alphabet
+2025-09-03 13:39:28,112 - INFO - ================================================================================
+2025-09-03 13:39:28,113 - INFO - STARTING: Find Companies by Year Range Tests
+2025-09-03 13:39:28,125 - INFO - ================================================================================
+2025-09-03 13:39:28,125 - INFO - TEST SUCCESS - Find Companies by Year Range
+2025-09-03 13:39:28,126 - INFO - Parameters: start_year=2000, end_year=2005
+2025-09-03 13:39:28,126 - INFO - Result Count: 11
+2025-09-03 13:39:28,126 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,126 - INFO -   1. SpaceX (ID: 4157, Type: Company)
+2025-09-03 13:39:28,126 - INFO -      headquarters: Hawthorne
+2025-09-03 13:39:28,126 - INFO -      founded_year: 2002
+2025-09-03 13:39:28,126 - INFO -      description: Designs, manufactures and launches advanced rockets and spacecraft.
+2025-09-03 13:39:28,126 - INFO -   2. Qualtrics (ID: 5325, Type: Company)
+2025-09-03 13:39:28,126 - INFO -      headquarters: Provo
+2025-09-03 13:39:28,126 - INFO -      founded_year: 2002
+2025-09-03 13:39:28,126 - INFO -      description: An experience management company.
+2025-09-03 13:39:28,126 - INFO -   3. Medallia (ID: 5341, Type: Company)
+2025-09-03 13:39:28,126 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:28,126 - INFO -      founded_year: 2001
+2025-09-03 13:39:28,126 - INFO -      description: A customer and employee experience management company.
+2025-09-03 13:39:28,126 - INFO - ================================================================================
+2025-09-03 13:39:28,130 - INFO - ================================================================================
+2025-09-03 13:39:28,130 - INFO - TEST SUCCESS - Find Companies by Year Range
+2025-09-03 13:39:28,130 - INFO - Parameters: start_year=2006, end_year=2010
+2025-09-03 13:39:28,130 - INFO - Result Count: 25
+2025-09-03 13:39:28,130 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,130 - INFO -   1. Grammarly (ID: 5128, Type: Company)
+2025-09-03 13:39:28,130 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:28,130 - INFO -      founded_year: 2009
+2025-09-03 13:39:28,130 - INFO -      description: A cloud-based typing assistant that reviews spelling, grammar, punctuation, clarity, engagement, and delivery mistakes.
+2025-09-03 13:39:28,130 - INFO -   2. Shein (ID: 4111, Type: Company)
+2025-09-03 13:39:28,130 - INFO -      headquarters: Singapore
+2025-09-03 13:39:28,130 - INFO -      founded_year: 2008
+2025-09-03 13:39:28,130 - INFO -      description: An online fast fashion retailer.
+2025-09-03 13:39:28,130 - INFO -   3. Beyond Meat (ID: 4193, Type: Company)
+2025-09-03 13:39:28,130 - INFO -      headquarters: El Segundo
+2025-09-03 13:39:28,130 - INFO -      founded_year: 2009
+2025-09-03 13:39:28,130 - INFO -      description: A producer of plant-based meat substitutes.
+2025-09-03 13:39:28,130 - INFO - ================================================================================
+2025-09-03 13:39:28,142 - INFO - ================================================================================
+2025-09-03 13:39:28,142 - INFO - TEST SUCCESS - Find Companies by Year Range
+2025-09-03 13:39:28,142 - INFO - Parameters: start_year=2011, end_year=2015
+2025-09-03 13:39:28,142 - INFO - Result Count: 85
+2025-09-03 13:39:28,143 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,143 - INFO -   1. SalesLoft (ID: 5184, Type: Company)
+2025-09-03 13:39:28,143 - INFO -      headquarters: Atlanta
+2025-09-03 13:39:28,143 - INFO -      founded_year: 2011
+2025-09-03 13:39:28,143 - INFO -      description: A sales engagement platform.
+2025-09-03 13:39:28,143 - INFO -   2. Boom Supersonic (ID: 4167, Type: Company)
+2025-09-03 13:39:28,143 - INFO -      headquarters: Centennial
+2025-09-03 13:39:28,143 - INFO -      founded_year: 2014
+2025-09-03 13:39:28,143 - INFO -      description: A company designing a Mach 1.7, 65-88 passenger supersonic transport.
+2025-09-03 13:39:28,143 - INFO -   3. Outreach (ID: 5194, Type: Company)
+2025-09-03 13:39:28,143 - INFO -      headquarters: Seattle
+2025-09-03 13:39:28,143 - INFO -      founded_year: 2014
+2025-09-03 13:39:28,143 - INFO -      description: A sales engagement platform.
+2025-09-03 13:39:28,143 - INFO - ================================================================================
+2025-09-03 13:39:28,152 - INFO - ================================================================================
+2025-09-03 13:39:28,153 - INFO - TEST SUCCESS - Find Companies by Year Range
+2025-09-03 13:39:28,153 - INFO - Parameters: start_year=2016, end_year=2020
+2025-09-03 13:39:28,153 - INFO - Result Count: 55
+2025-09-03 13:39:28,153 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,153 - INFO -   1. Anduril (ID: 4121, Type: Company)
+2025-09-03 13:39:28,153 - INFO -      headquarters: Costa Mesa
+2025-09-03 13:39:28,153 - INFO -      founded_year: 2017
+2025-09-03 13:39:28,153 - INFO -      description: A defense technology company that builds AI-powered hardware and software for military and border surveillance.
+2025-09-03 13:39:28,154 - INFO -   2. Goodr (ID: 4227, Type: Company)
+2025-09-03 13:39:28,154 - INFO -      headquarters: Atlanta
+2025-09-03 13:39:28,154 - INFO -      founded_year: 2017
+2025-09-03 13:39:28,154 - INFO -      description: A sustainable food waste management company that leverages technology to combat hunger.
+2025-09-03 13:39:28,154 - INFO -   3. Dapper Labs (ID: 4339, Type: Company)
+2025-09-03 13:39:28,154 - INFO -      headquarters: Vancouver
+2025-09-03 13:39:28,154 - INFO -      founded_year: 2018
+2025-09-03 13:39:28,154 - INFO -      description: The company behind CryptoKitties and NBA Top Shot, focusing on blockchain-based games and digital collectibles.
+2025-09-03 13:39:28,154 - INFO - ================================================================================
+2025-09-03 13:39:28,158 - INFO - ================================================================================
+2025-09-03 13:39:28,158 - INFO - TEST SUCCESS - Find Companies by Year Range
+2025-09-03 13:39:28,158 - INFO - Parameters: start_year=2021, end_year=2024
+2025-09-03 13:39:28,158 - INFO - Result Count: 11
+2025-09-03 13:39:28,158 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,158 - INFO -   1. Jasper (ID: 5140, Type: Company)
+2025-09-03 13:39:28,158 - INFO -      headquarters: Austin
+2025-09-03 13:39:28,158 - INFO -      founded_year: 2021
+2025-09-03 13:39:28,158 - INFO -      description: An AI content platform that helps teams create high-quality content faster.
+2025-09-03 13:39:28,158 - INFO -   2. Anthropic (ID: 3350, Type: Company)
+2025-09-03 13:39:28,159 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:28,159 - INFO -      founded_year: 2021
+2025-09-03 13:39:28,159 - INFO -      description: An AI safety and research company building reliable and steerable AI systems.
+2025-09-03 13:39:28,159 - INFO -   3. Perplexity AI (ID: 3362, Type: Company)
+2025-09-03 13:39:28,159 - INFO -      headquarters: San Francisco
+2025-09-03 13:39:28,159 - INFO -      founded_year: 2022
+2025-09-03 13:39:28,159 - INFO -      description: A conversational AI-powered search engine that provides direct answers with citations.
+2025-09-03 13:39:28,159 - INFO - ================================================================================
+2025-09-03 13:39:28,159 - INFO - STARTING: Get Most Active Investors Tests
+2025-09-03 13:39:28,188 - INFO - ================================================================================
+2025-09-03 13:39:28,188 - INFO - TEST SUCCESS - Get Most Active Investors
+2025-09-03 13:39:28,188 - INFO - Parameters: limit=5
+2025-09-03 13:39:28,188 - INFO - Result Count: 5
+2025-09-03 13:39:28,188 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,188 - INFO -   1. Andreessen Horowitz (ID: 3382, Type: Investor)
+2025-09-03 13:39:28,189 - INFO -      investment_count: 33
+2025-09-03 13:39:28,189 - INFO -   2. Sequoia Capital (ID: 3430, Type: Investor)
+2025-09-03 13:39:28,189 - INFO -      investment_count: 22
+2025-09-03 13:39:28,189 - INFO -   3. Insight Partners (ID: 3629, Type: Investor)
+2025-09-03 13:39:28,189 - INFO -      investment_count: 16
+2025-09-03 13:39:28,189 - INFO - ================================================================================
+2025-09-03 13:39:28,199 - INFO - ================================================================================
+2025-09-03 13:39:28,199 - INFO - TEST SUCCESS - Get Most Active Investors
+2025-09-03 13:39:28,199 - INFO - Parameters: limit=10
+2025-09-03 13:39:28,200 - INFO - Result Count: 10
+2025-09-03 13:39:28,200 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,200 - INFO -   1. Andreessen Horowitz (ID: 3382, Type: Investor)
+2025-09-03 13:39:28,200 - INFO -      investment_count: 33
+2025-09-03 13:39:28,200 - INFO -   2. Sequoia Capital (ID: 3430, Type: Investor)
+2025-09-03 13:39:28,200 - INFO -      investment_count: 22
+2025-09-03 13:39:28,200 - INFO -   3. Insight Partners (ID: 3629, Type: Investor)
+2025-09-03 13:39:28,200 - INFO -      investment_count: 16
+2025-09-03 13:39:28,200 - INFO - ================================================================================
+2025-09-03 13:39:28,208 - INFO - ================================================================================
+2025-09-03 13:39:28,208 - INFO - TEST SUCCESS - Get Most Active Investors
+2025-09-03 13:39:28,208 - INFO - Parameters: limit=15
+2025-09-03 13:39:28,208 - INFO - Result Count: 15
+2025-09-03 13:39:28,208 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,208 - INFO -   1. Andreessen Horowitz (ID: 3382, Type: Investor)
+2025-09-03 13:39:28,208 - INFO -      investment_count: 33
+2025-09-03 13:39:28,208 - INFO -   2. Sequoia Capital (ID: 3430, Type: Investor)
+2025-09-03 13:39:28,208 - INFO -      investment_count: 22
+2025-09-03 13:39:28,208 - INFO -   3. Insight Partners (ID: 3629, Type: Investor)
+2025-09-03 13:39:28,208 - INFO -      investment_count: 16
+2025-09-03 13:39:28,208 - INFO - ================================================================================
+2025-09-03 13:39:28,214 - INFO - ================================================================================
+2025-09-03 13:39:28,214 - INFO - TEST SUCCESS - Get Most Active Investors
+2025-09-03 13:39:28,214 - INFO - Parameters: limit=20
+2025-09-03 13:39:28,214 - INFO - Result Count: 20
+2025-09-03 13:39:28,214 - INFO - Sample Results (first 3):
+2025-09-03 13:39:28,214 - INFO -   1. Andreessen Horowitz (ID: 3382, Type: Investor)
+2025-09-03 13:39:28,214 - INFO -      investment_count: 33
+2025-09-03 13:39:28,214 - INFO -   2. Sequoia Capital (ID: 3430, Type: Investor)
+2025-09-03 13:39:28,214 - INFO -      investment_count: 22
+2025-09-03 13:39:28,214 - INFO -   3. Insight Partners (ID: 3629, Type: Investor)
+2025-09-03 13:39:28,214 - INFO -      investment_count: 16
+2025-09-03 13:39:28,214 - INFO - ================================================================================
+2025-09-03 13:39:28,214 - INFO - STARTING: Full RAG Pipeline Tests
+2025-09-03 13:39:28,214 - INFO - Processing query: What companies are working in artificial intelligence?
+2025-09-03 13:39:28,215 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:29,349 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:29,350 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:29,916 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:29,954 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:31,831 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:31,835 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:31,836 - INFO - Query processed successfully
+2025-09-03 13:39:31,836 - INFO - ================================================================================
+2025-09-03 13:39:31,836 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:31,836 - INFO - Parameters: query='What companies are working in artificial intelligence?'
+2025-09-03 13:39:31,836 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:31,836 - INFO - query: What companies are working in artificial intelligence?
+2025-09-03 13:39:31,836 - INFO - llm_response_length: 1134
+2025-09-03 13:39:31,836 - INFO - graph_context_count: 5
+2025-09-03 13:39:31,836 - INFO - semantic_context_count: 0
+2025-09-03 13:39:31,836 - INFO - response_preview: The following companies are working in artificial intelligence:
+
+*   **SambaNova Systems:** Founded in 2017 and headquartered in Palo Alto, SambaNova Systems is a computing startup focused on building...
+2025-09-03 13:39:31,837 - INFO - ================================================================================
+2025-09-03 13:39:31,837 - INFO - Processing query: Show me companies founded by successful entrepreneurs
+2025-09-03 13:39:31,837 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:32,867 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:32,869 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:33,507 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:33,545 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:36,101 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:36,104 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:36,104 - INFO - Query processed successfully
+2025-09-03 13:39:36,104 - INFO - ================================================================================
+2025-09-03 13:39:36,104 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:36,105 - INFO - Parameters: query='Show me companies founded by successful entrepreneurs'
+2025-09-03 13:39:36,105 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:36,105 - INFO - query: Show me companies founded by successful entrepreneurs
+2025-09-03 13:39:36,105 - INFO - llm_response_length: 1289
+2025-09-03 13:39:36,105 - INFO - graph_context_count: 5
+2025-09-03 13:39:36,105 - INFO - semantic_context_count: 0
+2025-09-03 13:39:36,105 - INFO - response_preview: Here are the companies founded by successful entrepreneurs, based on the provided context:
+
+*   **Goodr:** Founded in 2017 by Jasmine Crowe. Goodr is a sustainable food waste management company that l...
+2025-09-03 13:39:36,105 - INFO - ================================================================================
+2025-09-03 13:39:36,105 - INFO - Processing query: Which venture capital firms invest in healthcare?
+2025-09-03 13:39:36,105 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:37,126 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:37,127 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:37,661 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:37,689 - INFO - Finding companies for investor: Bain Capital Ventures
+2025-09-03 13:39:37,692 - INFO - Found 2 companies for investor: Bain Capital Ventures
+2025-09-03 13:39:37,692 - INFO - Finding companies for investor: Charles River Ventures
+2025-09-03 13:39:37,693 - INFO - Found 1 companies for investor: Charles River Ventures
+2025-09-03 13:39:37,693 - INFO - Finding companies for investor: General Catalyst
+2025-09-03 13:39:37,695 - INFO - Found 3 companies for investor: General Catalyst
+2025-09-03 13:39:37,696 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:38,628 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:38,629 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:38,629 - INFO - Query processed successfully
+2025-09-03 13:39:38,629 - INFO - ================================================================================
+2025-09-03 13:39:38,629 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:38,629 - INFO - Parameters: query='Which venture capital firms invest in healthcare?'
+2025-09-03 13:39:38,629 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:38,629 - INFO - query: Which venture capital firms invest in healthcare?
+2025-09-03 13:39:38,629 - INFO - llm_response_length: 162
+2025-09-03 13:39:38,629 - INFO - graph_context_count: 5
+2025-09-03 13:39:38,629 - INFO - semantic_context_count: 0
+2025-09-03 13:39:38,629 - INFO - response_preview: Based on the provided context:
+
+*   **Bain Capital Ventures** is a venture capital firm that invests in **Health Tech**.
+*   **Ro** is a **Health Tech** company.
+...
+2025-09-03 13:39:38,629 - INFO - ================================================================================
+2025-09-03 13:39:38,629 - INFO - Processing query: What are the most innovative fintech companies?
+2025-09-03 13:39:38,629 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:40,095 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:40,096 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:40,814 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:40,846 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:43,066 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:43,071 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:43,071 - INFO - Query processed successfully
+2025-09-03 13:39:43,071 - INFO - ================================================================================
+2025-09-03 13:39:43,072 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:43,072 - INFO - Parameters: query='What are the most innovative fintech companies?'
+2025-09-03 13:39:43,072 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:43,072 - INFO - query: What are the most innovative fintech companies?
+2025-09-03 13:39:43,072 - INFO - llm_response_length: 1015
+2025-09-03 13:39:43,072 - INFO - graph_context_count: 5
+2025-09-03 13:39:43,072 - INFO - semantic_context_count: 0
+2025-09-03 13:39:43,072 - INFO - response_preview: Here are some innovative fintech companies, based on the provided information:
+
+*   **Brex:** Founded in 2017 and headquartered in San Francisco, Brex provides corporate credit cards and cash manageme...
+2025-09-03 13:39:43,072 - INFO - ================================================================================
+2025-09-03 13:39:43,072 - INFO - Processing query: Find companies that received investment from Google
+2025-09-03 13:39:43,073 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:44,184 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:44,187 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:44,909 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:44,941 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:45,933 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:45,937 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:45,937 - INFO - Query processed successfully
+2025-09-03 13:39:45,937 - INFO - ================================================================================
+2025-09-03 13:39:45,937 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:45,938 - INFO - Parameters: query='Find companies that received investment from Google'
+2025-09-03 13:39:45,938 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:45,938 - INFO - query: Find companies that received investment from Google
+2025-09-03 13:39:45,938 - INFO - llm_response_length: 126
+2025-09-03 13:39:45,938 - INFO - graph_context_count: 5
+2025-09-03 13:39:45,938 - INFO - semantic_context_count: 0
+2025-09-03 13:39:45,938 - INFO - response_preview: Based on the provided knowledge graph, the following companies received investment from Google:
+
+*   **Waymo**
+*   **Looker**
+...
+2025-09-03 13:39:45,938 - INFO - ================================================================================
+2025-09-03 13:39:45,938 - INFO - Processing query: Who are the top investors in biotechnology?
+2025-09-03 13:39:45,939 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:47,108 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:47,112 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:47,651 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:47,673 - INFO - Finding companies for investor: Baillie Gifford
+2025-09-03 13:39:47,676 - INFO - Found 1 companies for investor: Baillie Gifford
+2025-09-03 13:39:47,676 - INFO - Finding companies for investor: Fidelity
+2025-09-03 13:39:47,677 - INFO - Found 3 companies for investor: Fidelity
+2025-09-03 13:39:47,677 - INFO - Finding companies for investor: Charles River Ventures
+2025-09-03 13:39:47,680 - INFO - Found 1 companies for investor: Charles River Ventures
+2025-09-03 13:39:47,680 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:49,026 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 200 OK"
+2025-09-03 13:39:49,027 - INFO - AFC remote call 1 is done.
+2025-09-03 13:39:49,027 - INFO - Query processed successfully
+2025-09-03 13:39:49,027 - INFO - ================================================================================
+2025-09-03 13:39:49,027 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:49,027 - INFO - Parameters: query='Who are the top investors in biotechnology?'
+2025-09-03 13:39:49,027 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:49,027 - INFO - query: Who are the top investors in biotechnology?
+2025-09-03 13:39:49,027 - INFO - llm_response_length: 478
+2025-09-03 13:39:49,027 - INFO - graph_context_count: 5
+2025-09-03 13:39:49,027 - INFO - semantic_context_count: 0
+2025-09-03 13:39:49,027 - INFO - response_preview: Based on the provided context:
+
+*   **Baillie Gifford** is a relevant investor in the biotechnology industry.
+*   **Recursion Pharmaceuticals** is a clinical-stage biotechnology company.
+
+The context ...
+2025-09-03 13:39:49,027 - INFO - ================================================================================
+2025-09-03 13:39:49,027 - INFO - Processing query: What companies were founded between 2015 and 2020?
+2025-09-03 13:39:49,027 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:49,620 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-09-03 13:39:49,623 - ERROR - Error extracting query intent: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}, 'quotaValue': '10'}]}, {'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '10s'}]}}
+2025-09-03 13:39:50,238 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:50,265 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:50,848 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-09-03 13:39:50,849 - ERROR - Error generating LLM response: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}, 'quotaValue': '10'}]}, {'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '9s'}]}}
+2025-09-03 13:39:50,849 - INFO - Query processed successfully
+2025-09-03 13:39:50,849 - INFO - ================================================================================
+2025-09-03 13:39:50,849 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:50,849 - INFO - Parameters: query='What companies were founded between 2015 and 2020?'
+2025-09-03 13:39:50,849 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:50,849 - INFO - query: What companies were founded between 2015 and 2020?
+2025-09-03 13:39:50,849 - INFO - llm_response_length: 919
+2025-09-03 13:39:50,849 - INFO - graph_context_count: 5
+2025-09-03 13:39:50,849 - INFO - semantic_context_count: 0
+2025-09-03 13:39:50,849 - INFO - response_preview: Sorry, I encountered an error while generating the response: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo...
+2025-09-03 13:39:50,849 - INFO - ================================================================================
+2025-09-03 13:39:50,849 - INFO - Processing query: Show me the network around Microsoft
+2025-09-03 13:39:50,849 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:51,969 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-09-03 13:39:51,971 - ERROR - Error extracting query intent: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}, 'quotaValue': '10'}]}, {'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '8s'}]}}
+2025-09-03 13:39:52,454 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents "HTTP/1.1 200 OK"
+2025-09-03 13:39:52,494 - INFO - AFC is enabled with max remote calls: 10.
+2025-09-03 13:39:52,867 - INFO - HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent "HTTP/1.1 429 Too Many Requests"
+2025-09-03 13:39:52,869 - ERROR - Error generating LLM response: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-2.0-flash-exp'}, 'quotaValue': '10'}]}, {'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://ai.google.dev/gemini-api/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '7s'}]}}
+2025-09-03 13:39:52,870 - INFO - Query processed successfully
+2025-09-03 13:39:52,870 - INFO - ================================================================================
+2025-09-03 13:39:52,870 - INFO - TEST SUCCESS - Full RAG Pipeline
+2025-09-03 13:39:52,870 - INFO - Parameters: query='Show me the network around Microsoft'
+2025-09-03 13:39:52,870 - INFO - Result Keys: ['query', 'llm_response_length', 'graph_context_count', 'semantic_context_count', 'response_preview']
+2025-09-03 13:39:52,870 - INFO - query: Show me the network around Microsoft
+2025-09-03 13:39:52,870 - INFO - llm_response_length: 919
+2025-09-03 13:39:52,870 - INFO - graph_context_count: 5
+2025-09-03 13:39:52,870 - INFO - semantic_context_count: 0
+2025-09-03 13:39:52,870 - INFO - response_preview: Sorry, I encountered an error while generating the response: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. Fo...
+2025-09-03 13:39:52,870 - INFO - ================================================================================
+2025-09-03 13:39:52,870 - INFO - ================================================================================
+2025-09-03 13:39:52,870 - INFO - ALL TESTS COMPLETED SUCCESSFULLY
+2025-09-03 13:39:52,871 - INFO - ================================================================================
+2025-09-03 13:39:52,871 - INFO - Closing Client with url 'ws://localhost:8182/gremlin'
+2025-09-03 13:39:52,871 - INFO - Gremlin client connection closed
+2025-09-03 13:39:52,871 - INFO - Graph client connection closed.

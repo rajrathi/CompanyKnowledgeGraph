@@ -11,6 +11,7 @@ from gremlin_python.process.anonymous_traversal import traversal
 from gremlin_python.process.graph_traversal import __
 from gremlin_python.process.traversal import T, P, Order
 from gremlin_python.driver.driver_remote_connection import DriverRemoteConnection
+from gremlin_python.driver.aiohttp.transport import AiohttpTransport
 
 logger = logging.getLogger(__name__)
 
@@ -34,14 +35,26 @@ class GremlinGraphClient:
     def _connect(self):
         """Establish connection to Gremlin server"""
         try:
-            # For remote Gremlin server
-            self.client = client.Client(self.endpoint, 'g')
+            # For JanusGraph, use GraphSON serialization to avoid GraphBinary issues
+            from gremlin_python.driver.serializer import GraphSONSerializersV3d0
+            
+            # Create client with GraphSON serializer for JanusGraph compatibility
+            self.client = client.Client(
+                self.endpoint, 
+                'g',
+                message_serializer=GraphSONSerializersV3d0()
+            )
             
             # For traversal operations
-            remoteConn = DriverRemoteConnection(self.endpoint, 'g')
+            remoteConn = DriverRemoteConnection(
+                self.endpoint, 
+                'g', 
+                transport_factory=lambda: AiohttpTransport(call_from_event_loop=True),
+                message_serializer=GraphSONSerializersV3d0()
+            )
             self.g = traversal().withRemote(remoteConn)
             
-            logger.info(f"Connected to Gremlin server at {self.endpoint}")
+            logger.info(f"Connected to JanusGraph server at {self.endpoint}")
         except Exception as e:
             logger.error(f"Failed to connect to Gremlin server: {e}")
             raise
@@ -66,16 +79,36 @@ class GremlinGraphClient:
             Vertex ID of created company node
         """
         try:
+            # Ensure proper data types for JanusGraph
+            name = str(company_data.get('company', '')).strip()
+            headquarters = str(company_data.get('headquarters', '')).strip()
+            description = str(company_data.get('description', '')).strip()
+            
+            # Handle founded_year carefully
+            founded_year = company_data.get('founded_year', 0)
+            if isinstance(founded_year, str):
+                try:
+                    founded_year = int(founded_year) if founded_year.strip() else 0
+                except (ValueError, AttributeError):
+                    founded_year = 0
+            elif not isinstance(founded_year, int):
+                try:
+                    founded_year = int(founded_year) if founded_year else 0
+                except (ValueError, TypeError):
+                    founded_year = 0
+            
+            # Create vertex with validated data types
             vertex = (self.g.addV('Company')
-                     .property('name', company_data['company'])
-                     .property('headquarters', company_data.get('headquarters', ''))
-                     .property('founded_year', int(company_data.get('founded_year', 0)) if company_data.get('founded_year') else 0)
-                     .property('description', company_data.get('description', ''))
+                     .property('name', name)
+                     .property('headquarters', headquarters)
+                     .property('founded_year', founded_year)
+                     .property('description', description)
                      .next())
             
             return vertex.id
         except Exception as e:
             logger.error(f"Error creating company node: {e}")
+            logger.error(f"Company data: {company_data}")
             raise
     
     def create_founder_node(self, founder_name: str) -> str:
@@ -164,13 +197,14 @@ class GremlinGraphClient:
     def find_companies_by_investor(self, investor_name: str) -> List[Dict[str, Any]]:
         """Find all companies invested in by a specific investor"""
         try:
+            logger.info(f"Finding companies for investor: {investor_name}")
             results = (self.g.V()
                       .hasLabel('Investor')
                       .has('name', investor_name)
                       .out('invested_in')
                       .valueMap(True)
                       .toList())
-            
+            logger.info(f"Found {len(results)} companies for investor: {investor_name}")
             return [self._format_vertex_result(result) for result in results]
         except Exception as e:
             logger.error(f"Error finding companies by investor: {e}")
@@ -212,37 +246,58 @@ class GremlinGraphClient:
         """Find the complete network around a company (founders, investors, industry)"""
         try:
             # Get company vertex
-            company = (self.g.V()
-                      .hasLabel('Company')
-                      .has('name', company_name)
-                      .valueMap(True)
-                      .next())
-            
-            company_id = company[T.id]
-            
-            # Get founders
-            founders = (self.g.V(company_id)
-                       .in_('founded')
-                       .valueMap(True)
-                       .toList())
-            
-            # Get investors
-            investors = (self.g.V(company_id)
-                        .in_('invested_in')
+            companies = (self.g.V()
+                        .hasLabel('Company')
+                        .has('name', company_name)
                         .valueMap(True)
                         .toList())
             
+            if not companies:
+                logger.warning(f"Company not found: {company_name}")
+                return {}
+            
+            company = companies[0]
+            company_id = company[T.id]
+            
+            # Get founders
+            try:
+                founders = (self.g.V(company_id)
+                           .in_('founded')
+                           .valueMap(True)
+                           .toList())
+            except Exception as e:
+                logger.error(f"Error getting founders for {company_name}: {e}")
+                founders = []
+            
+            # Get investors
+            try:
+                investors = (self.g.V(company_id)
+                            .in_('invested_in')
+                            .valueMap(True)
+                            .toList())
+            except Exception as e:
+                logger.error(f"Error getting investors for {company_name}: {e}")
+                investors = []
+            
             # Get industry
-            industries = (self.g.V(company_id)
-                         .out('in_industry')
-                         .valueMap(True)
-                         .toList())
+            try:
+                industries = (self.g.V(company_id)
+                             .out('in_industry')
+                             .valueMap(True)
+                             .toList())
+            except Exception as e:
+                logger.error(f"Error getting industries for {company_name}: {e}")
+                industries = []
             
             # Get parent company
-            parent_companies = (self.g.V(company_id)
-                               .out('subsidiary_of')
-                               .valueMap(True)
-                               .toList())
+            try:
+                parent_companies = (self.g.V(company_id)
+                                   .out('subsidiary_of')
+                                   .valueMap(True)
+                                   .toList())
+            except Exception as e:
+                logger.error(f"Error getting parent companies for {company_name}: {e}")
+                parent_companies = []
             
             return {
                 'company': self._format_vertex_result(company),
@@ -252,7 +307,7 @@ class GremlinGraphClient:
                 'parent_companies': [self._format_vertex_result(p) for p in parent_companies]
             }
         except Exception as e:
-            logger.error(f"Error finding company network: {e}")
+            logger.error(f"Error finding company network for {company_name}: {e}")
             return {}
     
     def find_companies_by_year_range(self, start_year: int, end_year: int) -> List[Dict[str, Any]]:
